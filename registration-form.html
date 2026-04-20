@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ใบสมัครหลักสูตรพัฒนาทักษะด้านวิทยาศาสตร์ข้อมูล</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1b3a6b;
+    --navy-mid: #24508f;
+    --navy-dark: #0f2347;
+    --accent-light: #e8eef8;
+    --cream: #f5f6f8;
+    --cream-dark: #e4e7ed;
+    --text: #1a1a2e;
+    --text-muted: #4a5570;
+    --border: #c8cfd8;
+    --success: #1a6b3a;
+    --error: #a52020;
+    --white: #ffffff;
+    --gold: #ffcc00;
+    --shadow: 0 2px 12px rgba(27,58,107,0.08);
+    --shadow-lg: 0 4px 28px rgba(27,58,107,0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Sarabun', sans-serif;
+    background: #eef0f4;
+    color: var(--text);
+    min-height: 100vh;
+    padding: 40px 16px 60px;
+  }
+
+  .page-wrapper {
+    max-width: 760px;
+    margin: 0 auto;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(24px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  /* Header */
+  .form-header {
+    background: var(--navy);
+    border-radius: 20px 20px 0 0;
+    padding: 40px 44px 32px;
+    position: relative;
+    overflow: hidden;
+    color: var(--white);
+  }
+  .header-badge {
+    display: inline-block;
+    border: 1px solid rgba(255,255,255,0.35);
+    font-family: 'Prompt', sans-serif;
+    font-size: 11px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin-bottom: 14px;
+  }
+  .form-header h1 {
+    font-family: 'Prompt', sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  /* Progress Bar */
+  .progress-bar-wrap {
+    background: var(--navy-mid);
+    padding: 0 44px;
+    display: flex;
+  }
+  .step-indicator {
+    flex: 1;
+    text-align: center;
+    padding: 14px 0;
+    border-bottom: 4px solid transparent;
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    transition: 0.3s;
+  }
+  .step-indicator.active {
+    border-bottom-color: var(--gold);
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  /* Form Body */
+  .form-body {
+    background: var(--white);
+    padding: 40px 44px;
+    border-radius: 0 0 20px 20px;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .form-step { display: none; }
+  .form-step.active { display: block; animation: fadeIn 0.5s; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .section { margin-bottom: 30px; }
+  .section-title {
+    font-family: 'Prompt', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--cream-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title .dot { width: 3px; height: 18px; background: var(--navy); border-radius: 2px; }
+
+  /* Fields */
+  .field { margin-bottom: 20px; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 580px) { .field-row { grid-template-columns: 1fr; } }
+
+  label { display: block; font-size: 13.5px; font-weight: 600; color: var(--navy); margin-bottom: 7px; }
+  .req { color: var(--error); margin-left: 3px; }
+  
+  input, select, textarea {
+    width: 100%; padding: 11px 16px; border: 1.5px solid var(--border); border-radius: 10px;
+    font-family: inherit; font-size: 14.5px; background: var(--cream); outline: none; transition: 0.2s;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--navy); background: white; }
+
+  /* Radio Cards */
+  .radio-group { display: flex; flex-direction: column; gap: 10px; }
+  .radio-card { position: relative; }
+  .radio-card input { position: absolute; opacity: 0; }
+  .radio-card label {
+    display: flex; align-items: center; padding: 12px 18px; border: 1.5px solid var(--border);
+    border-radius: 10px; cursor: pointer; transition: 0.2s; font-weight: 500;
+  }
+  .radio-card input:checked + label {
+    border-color: var(--navy); background: var(--accent-light); color: var(--navy); font-weight: 600;
+  }
+
+  /* Navigation */
+  .nav-buttons {
+    margin-top: 40px; padding-top: 30px; border-top: 1px solid var(--cream-dark);
+    display: flex; justify-content: space-between; gap: 15px;
+  }
+  .btn {
+    padding: 12px 35px; border-radius: 12px; font-family: 'Prompt', sans-serif;
+    font-weight: 600; cursor: pointer; border: none; transition: 0.2s; font-size: 15px;
+  }
+  .btn-next { background: var(--navy); color: white; flex: 1; }
+  .btn-prev { background: var(--cream-dark); color: var(--text-muted); }
+  .btn:hover { transform: translateY(-2px); opacity: 0.9; }
+
+  /* Specifics for Step 3 */
+  .upload-zone {
+    border: 2px dashed var(--border); padding: 30px; border-radius: 15px; text-align: center;
+    background: var(--cream); cursor: pointer; position: relative;
+  }
+  .upload-zone input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  
+  .quiz-box { background: #fffcf0; border: 1px solid #ffeeba; padding: 25px; border-radius: 15px; }
+  .quiz-question { font-weight: 600; margin-bottom: 15px; color: #856404; }
+
+  /* Status */
+  .submit-status { margin-top: 15px; padding: 12px; border-radius: 8px; display: none; text-align: center; }
+  .success { background: #e7f3ec; color: var(--success); display: block; }
+  .error { background: #fbe9e9; color: var(--error); display: block; }
+  
+  .spinner {
+    width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite;
+    display: inline-block; vertical-align: middle; margin-right: 8px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+  <div class="form-header">
+    <div class="header-badge">ใบสมัครเข้าร่วมหลักสูตร</div>
+    <h1>หลักสูตรพัฒนาทักษะด้านวิทยาศาสตร์ข้อมูล<br>ระดับกลางและการวิเคราะห์เชิงประยุกต์</h1>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="step-indicator active" id="ind-1">1. ความยินยอม</div>
+    <div class="step-indicator" id="ind-2">2. ข้อมูลส่วนตัว</div>
+    <div class="step-indicator" id="ind-3">3. การยืนยันสิทธิ์</div>
+  </div>
+
+  <div class="form-body">
+    <form id="registrationForm">
+
+      <!-- STEP 1: PDPA -->
+      <div class="form-step active" id="step-1">
+        <div class="section">
+          <div class="section-title"><span class="dot"></span>ความยินยอมข้อมูลส่วนบุคคล (PDPA)</div>
+          <div class="radio-group">
+            <p style="margin-bottom:15px; font-size:14.5px;">ท่านยินยอมให้หลักสูตรเก็บ และเปิดเผยข้อมูลส่วนบุคคลของท่านหรือไม่ ?</p>
+            <div class="radio-card">
+              <input type="radio" name="consent" id="c-yes" value="yes" required>
+              <label for="c-yes">ยินยอม</label>
+            </div>
+            <div class="radio-card">
+              <input type="radio" name="consent" id="c-no" value="no">
+              <label for="c-no">ไม่ยินยอม</label>
+            </div>
+          </div>
+        </div>
+        <div class="nav-buttons">
+          <div></div>
+          <button type="button" class="btn btn-next" onclick="goToStep(2)">ถัดไป →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: PERSONAL INFO -->
+      <div class="form-step" id="step-2">
+        <div class="section">
+          <div class="section-title"><span class="dot"></span>ข้อมูลส่วนตัว</div>
+          <div class="field-row">
+            <div class="field">
+              <label>ชื่อ-นามสกุล (ไทย) <span class="req">*</span></label>
+              <input type="text" id="name-th" required placeholder="สมชาย ใจดี">
+            </div>
+            <div class="field">
+              <label>Name-Surname (EN) <span class="req">*</span></label>
+              <input type="text" id="name-en" required placeholder="Somchai Jaidee">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>อีเมล <span class="req">*</span></label>
+              <input type="email" id="email" required placeholder="example@mail.com">
+            </div>
+            <div class="field">
+              <label>เบอร์โทรศัพท์ <span class="req">*</span></label>
+              <input type="tel" id="phone" required placeholder="08XXXXXXXX">
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title"><span class="dot"></span>พื้นฐานความรู้</div>
+          <div class="field">
+            <label>หลักสูตรที่เคยผ่านการอบรมด้าน Programming</label>
+            <textarea id="programming" rows="2" placeholder="ระบุชื่อหลักสูตร (ถ้ามี)"></textarea>
+          </div>
+          
+          <div style="background: var(--accent-light); padding: 20px; border-radius: 12px; margin-top: 20px;">
+            <label style="font-size: 15px;">ท่านเคยเรียนหลักสูตร Basic Data Science มาก่อนหรือไม่? <span class="req">*</span></label>
+            <div class="radio-group" style="margin-top:10px;">
+              <div class="radio-card">
+                <input type="radio" name="has_basic" id="b-yes" value="yes" required>
+                <label for="b-yes">เคยเรียน (ต้องอัปโหลดเอกสารรับรอง)</label>
+              </div>
+              <div class="radio-card">
+                <input type="radio" name="has_basic" id="b-no" value="no">
+                <label for="b-no">ไม่เคยเรียน (ต้องทำข้อสอบวัดระดับ)</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-buttons">
+          <button type="button" class="btn btn-prev" onclick="goToStep(1)">← ย้อนกลับ</button>
+          <button type="button" class="btn btn-next" onclick="prepareStep3()">ถัดไป →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: DYNAMIC (UPLOAD OR QUIZ) -->
+      <div class="form-step" id="step-3">
+        
+        <!-- Case: Has Certificate -->
+        <div id="panel-upload" style="display:none;">
+          <div class="section">
+            <div class="section-title"><span class="dot"></span>อัปโหลดเอกสารรับรองการทำงาน / การเรียน</div>
+            <div class="upload-zone" id="dropZone">
+              <input type="file" id="file-input" accept=".pdf,.jpg,.png,.docx" onchange="handleFile(this)">
+              <div style="font-size:40px;">📄</div>
+              <h4 style="margin:10px 0;">คลิกเพื่ออัปโหลดเอกสาร</h4>
+              <p style="font-size:13px; color:var(--text-muted);">รองรับไฟล์ PDF, JPG, PNG หรือหนังสือรับรองการทำงาน</p>
+              <div id="file-name" style="margin-top:10px; font-weight:600; color:var(--navy);"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Case: No Certificate (Quiz) -->
+        <div id="panel-quiz" style="display:none;">
+          <div class="section">
+            <div class="section-title"><span class="dot"></span>แบบทดสอบวัดระดับความรู้พื้นฐาน</div>
+            <div class="quiz-box">
+              <div class="field">
+                <p class="quiz-question">1. ข้อใดคือขั้นตอนแรกของกระบวนการ Data Science?</p>
+                <select id="q1">
+                  <option value="">-- เลือกคำตอบ --</option>
+                  <option value="a">การเก็บข้อมูล (Data Collection)</option>
+                  <option value="b">การตั้งคำถามหรือนิยามปัญหา (Business/Problem Understanding)</option>
+                  <option value="c">การทำความสะอาดข้อมูล (Data Cleaning)</option>
+                </select>
+              </div>
+              <div class="field">
+                <p class="quiz-question">2. ค่าเฉลี่ย (Mean) จัดอยู่ในสถิติประเภทใด?</p>
+                <select id="q2">
+                  <option value="">-- เลือกคำตอบ --</option>
+                  <option value="a">สถิติเชิงพรรณนา (Descriptive Statistics)</option>
+                  <option value="b">สถิติเชิงอนุมาน (Inferential Statistics)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="submit-status" class="submit-status"></div>
+
+        <div class="nav-buttons">
+          <button type="button" class="btn btn-prev" onclick="goToStep(2)">← ย้อนกลับ</button>
+          <button type="button" class="btn btn-next" id="btnSubmit" onclick="submitAll()">ส่งใบสมัคร 🎉</button>
+        </div>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<script>
+  // ==========================================
+  // CONFIG: วาง URL ของ Google Apps Script ที่นี่
+  // ==========================================
+  const GOOGLE_SCRIPT_URL = 'PASTE_YOUR_WEB_APP_URL_HERE';
+
+  let currentStep = 1;
+  let fileBase64 = '';
+  let fileName = '';
+  let fileMime = '';
+
+  function goToStep(step) {
+    if (step > currentStep && !validateStep(currentStep)) return;
+    
+    document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+    document.getElementById('step-' + step).classList.add('active');
+    
+    document.querySelectorAll('.step-indicator').forEach(ind => ind.classList.remove('active'));
+    document.getElementById('ind-' + step).classList.add('active');
+    
+    currentStep = step;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function validateStep(step) {
+    if (step === 1) {
+      const consent = document.querySelector('input[name="consent"]:checked');
+      if (!consent) { alert('กรุณาเลือกความยินยอม'); return false; }
+      if (consent.value === 'no') { alert('ท่านต้องกดยินยอมเพื่อสมัครเข้าร่วมหลักสูตร'); return false; }
+    }
+    if (step === 2) {
+      const required = ['name-th', 'name-en', 'email', 'phone'];
+      for (let id of required) {
+        if (!document.getElementById(id).value.trim()) { alert('กรุณากรอกข้อมูลให้ครบถ้วน'); return false; }
+      }
+      if (!document.querySelector('input[name="has_basic"]:checked')) {
+        alert('กรุณาเลือกประวัติการเรียน Basic Data Science'); return false;
+      }
+    }
+    return true;
+  }
+
+  function prepareStep3() {
+    if (!validateStep(2)) return;
+    
+    const hasBasic = document.querySelector('input[name="has_basic"]:checked').value;
+    document.getElementById('panel-upload').style.display = (hasBasic === 'yes') ? 'block' : 'none';
+    document.getElementById('panel-quiz').style.display = (hasBasic === 'no') ? 'block' : 'none';
+    
+    goToStep(3);
+  }
+
+  function handleFile(input) {
+    const file = input.files[0];
+    if (file) {
+      if (file.size > 10 * 1024 * 1024) { alert('ไฟล์ต้องมีขนาดไม่เกิน 10MB'); input.value = ''; return; }
+      fileName = file.name;
+      fileMime = file.type;
+      document.getElementById('file-name').textContent = 'เลือกไฟล์แล้ว: ' + fileName;
+      
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const full = e.target.result;
+        fileBase64 = full.split(',')[1];
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+
+  async function submitAll() {
+    const hasBasic = document.querySelector('input[name="has_basic"]:checked').value;
+    
+    // Validation for Step 3
+    if (hasBasic === 'yes' && !fileBase64) { alert('กรุณาอัปโหลดเอกสาร'); return; }
+    if (hasBasic === 'no' && (!document.getElementById('q1').value || !document.getElementById('q2').value)) {
+      alert('กรุณาทำข้อสอบให้ครบทุกข้อ'); return;
+    }
+
+    const btn = document.getElementById('btnSubmit');
+    const status = document.getElementById('submit-status');
+    
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> กำลังส่งข้อมูล...';
+    
+    const payload = {
+      timestamp: new Date().toLocaleString('th-TH'),
+      consent: 'ยินยอม',
+      nameTh: document.getElementById('name-th').value,
+      nameEn: document.getElementById('name-en').value,
+      email: document.getElementById('email').value,
+      phone: document.getElementById('phone').value,
+      programming: document.getElementById('programming').value,
+      entryMethod: hasBasic === 'yes' ? 'Certificate Upload' : 'Exam Taken',
+      q1_answer: document.getElementById('q1').value,
+      q2_answer: document.getElementById('q2').value,
+      fileName: fileName,
+      fileMime: fileMime,
+      fileBase64: fileBase64
+    };
+
+    try {
+      if (GOOGLE_SCRIPT_URL.includes('PASTE_YOUR')) {
+        // Offline Mock
+        setTimeout(() => {
+          status.textContent = '✅ ส่งข้อมูลสำเร็จ (โหมดทดสอบ)!';
+          status.className = 'submit-status success';
+          btn.textContent = 'ส่งสำเร็จแล้ว';
+        }, 2000);
+      } else {
+        const res = await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'cors',
+          body: JSON.stringify(payload)
+        });
+        const result = await res.json();
+        if (result.status === 'success') {
+          status.textContent = '✅ ส่งใบสมัครเรียบร้อยแล้ว ขอบคุณครับ!';
+          status.className = 'submit-status success';
+          btn.textContent = 'ส่งสำเร็จ';
+        } else {
+          throw new Error(result.message);
+        }
+      }
+    } catch (err) {
+      status.textContent = '❌ เกิดข้อผิดพลาด: ' + err.message;
+      status.className = 'submit-status error';
+      btn.disabled = false;
+      btn.textContent = 'ลองส่งอีกครั้ง';
+    }
+  }
+</script>
+
+</body>
+</html>
